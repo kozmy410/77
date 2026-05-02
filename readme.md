@@ -6,7 +6,7 @@ Dacă tu crezi că ai ce căuta aici, ai greșit!
 <br>
 
 > [!NOTE]
-> Te rog citește si verifica dacă ai făcut pașii de mai jos înainte de a continua!
+> Te rog citește si verifica dacă îndeplinești condițiile de mai jos înainte de a continua!
 
 - [x] Am sub 23 de ani. (DEOCAMDATĂ)
 - [x] Am peste 1.50 m. (aproximativ 5🦶)

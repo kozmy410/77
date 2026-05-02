@@ -1,0 +1,152 @@
+:root {
+    /* Light Mode Palette */
+    --background-color: #f3e8ff; 
+    --text-color: #4c1d95; 
+    --accent-color: #7e22ce;
+    --button-text: #ffffff;
+}
+
+body.dark-mode {
+    /* Dark Mode Palette */
+    --background-color: #1e1b4b; 
+    --text-color: #e9d5ff; 
+    --accent-color: #a855f7;
+    --button-text: #1e1b4b;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-align: center;
+    position: relative; 
+}
+
+/* --- Theme Controls (Top Right) --- */
+.theme-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+#theme-toggle {
+    background-color: var(--accent-color);
+    color: var(--button-text);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.3s;
+}
+
+#theme-toggle:hover { opacity: 0.9; }
+#desktop-message { display: none; }
+
+/* --- Typography & Elements --- */
+.countdown-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem;
+    width: 100%;
+}
+
+#main-countdown { font-size: 1.8rem; font-weight: 900; margin: 0; }
+#seconds-countdown { font-size: 1rem; opacity: 0.8; margin-top: 0.5rem; }
+
+.github-link svg { width: 35px; height: 35px; fill: var(--text-color); transition: fill 0.3s; }
+.github-link svg:hover { fill: var(--accent-color); }
+
+/* --- Device Info Button (Bottom Right) --- */
+.device-info-container {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    text-align: right;
+}
+
+#info-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    color: var(--button-text);
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+#info-btn:hover { transform: scale(1.1); }
+
+#info-panel {
+    display: none; 
+    position: absolute;
+    bottom: 55px; 
+    right: 0;
+    background-color: var(--text-color);
+    color: var(--button-text);
+    padding: 15px;
+    border-radius: 8px;
+    width: 250px;
+    font-size: 0.8rem;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    word-wrap: break-word; 
+    z-index: 10;
+}
+
+#info-panel hr {
+    border: 0;
+    height: 1px;
+    background: var(--background-color);
+    opacity: 0.3;
+    margin: 8px 0;
+}
+
+/* --- Responsive Design --- */
+
+/* Tablet View */
+@media (min-width: 768px) {
+    #main-countdown { font-size: 3.5rem; }
+    #seconds-countdown { font-size: 1.5rem; }
+    .github-link svg { width: 45px; height: 45px; }
+}
+
+/* Desktop View (Only applies if width >= 1024px AND they have a real mouse) */
+@media (min-width: 1024px) and (hover: hover) {
+    #main-countdown { font-size: 5rem; }
+    #seconds-countdown { font-size: 2rem; }
+    .github-link svg { width: 55px; height: 55px; }
+    
+    #theme-toggle { 
+        background-color: #d1d5db; 
+        color: #6b7280; 
+        cursor: not-allowed;
+    }
+    
+    .theme-controls:hover #desktop-message {
+        display: block;
+        position: absolute;
+        top: 120%; 
+        right: 0;
+        background-color: var(--text-color);
+        color: var(--background-color);
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: bold;
+        white-space: nowrap;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+}
